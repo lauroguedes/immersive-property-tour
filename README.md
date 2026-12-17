@@ -4,9 +4,16 @@ Turn a floor plan and a set of photographs into an editable Blender scene and a 
 
 ## Live demo · Casa Alta
 
+<a href="https://casa-alta.lwg.workers.dev/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="examples/casa-alta.jpg">
+    <img src="examples/casa-alta.gif" alt="Open Casa Alta. A drone circles the house, the tour scrolls inside, a click opens living room details, and the chapter menu takes you from the upstairs suite to the terrace." width="608">
+  </picture>
+</a>
+
 **[Explore Casa Alta in English](https://casa-alta.lwg.workers.dev/)** · **[Explore in Brazilian Portuguese](https://casa-alta.lwg.workers.dev/pt-br/)**
 
-Watch the opening flight, then scroll through eleven chapters across two floors. Drag to look around a room, tap a marker to inspect the finishes, or jump straight to the [upstairs suite](https://casa-alta.lwg.workers.dev/?at=46). Casa Alta showcases a customized tour with bilingual navigation and separate portrait and landscape films.
+The 17-second preview shows an accelerated walkthrough. In the live tour, scroll at your own pace through eleven chapters across two floors, drag to look around, or jump straight to the [upstairs suite](https://casa-alta.lwg.workers.dev/?at=46).
 
 ## Included example · Northlight
 
@@ -126,4 +133,4 @@ Update a personal installation with `git -C "$HOME/.agents/skills/immersive-prop
 
 ## License
 
-Original code, documentation and example content are licensed under [Apache 2.0](LICENSE). Preserve the [NOTICE](NOTICE) and applicable third-party licenses. The [asset register](assets/starter/ASSETS.md) lists CC0 textures and scenery, font licenses and source links. Northlight's fictional reference views were rendered from the bundled example, and its schematic plan was drawn for this repository. The license grants no rights to your clients' photos or plans.
+Original code, documentation and example content are licensed under [Apache 2.0](LICENSE). Preserve the [NOTICE](NOTICE) and applicable third-party licenses. The [asset register](assets/starter/ASSETS.md) lists CC0 textures and scenery, font licenses and source links. The Casa Alta preview and still were captured from our fictional residence tour using the materials and scenery listed in the asset register. Northlight's fictional reference views were rendered from the bundled example, and its schematic plan was drawn for this repository. The license grants no rights to your clients' photos or plans.
