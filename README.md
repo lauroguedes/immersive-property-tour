@@ -29,7 +29,33 @@ The starter includes responsive WebGL, bounded mouse and touch look-around, anim
 
 ## Install
 
-For [Codex](https://learn.chatgpt.com/docs/build-skills), clone the entire skill into your personal skills directory. Run these commands in a macOS or Linux shell.
+### Recommended · npx
+
+With Node.js, npm and Git installed, run the [Skills CLI](https://github.com/vercel-labs/skills) from your workspace and follow the prompts to choose your coding agent and installation scope.
+
+```sh
+npx skills add lauroguedes/immersive-property-tour
+```
+
+For [Codex](https://learn.chatgpt.com/docs/build-skills), choose one of these shortcuts.
+
+**All your projects**
+
+```sh
+npx skills add lauroguedes/immersive-property-tour -a codex -g
+```
+
+**Current project only** — run from the project root.
+
+```sh
+npx skills add lauroguedes/immersive-property-tour -a codex
+```
+
+### Alternative · Git clone
+
+To manage the skill with Git, choose one of the following commands in a macOS or Linux shell. Skip this step if you installed with `npx`.
+
+**All your projects**
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
@@ -37,7 +63,7 @@ git clone --depth 1 https://github.com/lauroguedes/immersive-property-tour.git \
   "$HOME/.agents/skills/immersive-property-tour"
 ```
 
-For one workspace only, run the following from its root instead.
+**Current project only** — run from the project root.
 
 ```sh
 mkdir -p .agents/skills
@@ -45,13 +71,17 @@ git clone --depth 1 https://github.com/lauroguedes/immersive-property-tour.git \
   .agents/skills/immersive-property-tour
 ```
 
-Start a new agent session and invoke `$immersive-property-tour`. In another coding agent, point it at the installed [SKILL.md](SKILL.md) and give it access to the whole skill folder, the input files and local commands. No Blender plugin or MCP server is required.
+### Build requirements
 
-**Requirements** — Git, Python 3.11+ as `python3`, Node.js 22.23.4+ with npm, Blender 5.3 and Google Chrome for browser checks. The optional film also needs a POSIX shell and FFmpeg with libx264. Tested on macOS with Blender 5.3.1 and Node 26.13.1. If Blender is outside PATH and the default macOS location, set `BLENDER_BIN` to its full executable path.
+Use Git, Python 3.11+ as `python3`, Node.js 22.23.4+ with npm, Blender 5.3 and Google Chrome for browser checks. The optional film also needs a POSIX shell and FFmpeg with libx264. Tested on macOS with Blender 5.3.1 and Node 26.13.1. If Blender is outside PATH and the default macOS location, set `BLENDER_BIN` to its full executable path.
 
 ## Start a property
 
-Open an empty folder with the agent. Put the following under `inputs/` or provide a separate local folder. A dimensioned plan for each floor, overlapping exterior angles and opposite corners of each room give the strongest starting point.
+With a global install, open an empty folder. With a project install, open the project root and ask the agent to build in a new subfolder such as `./tour`. This keeps the CLI's `skills-lock.json` outside the empty destination.
+
+Start a new Codex session and invoke `$immersive-property-tour`. For other agents, use their skill picker or point the agent to the installed [SKILL.md](SKILL.md) with access to the whole skill folder. No Blender plugin or MCP server is required.
+
+Put the following under `inputs/` or provide a separate local folder. A dimensioned plan for each floor, overlapping exterior angles and opposite corners of each room give the strongest starting point.
 
 ```text
 inputs/
@@ -82,7 +112,7 @@ Prefer readable PDF or image plans. Include a known distance and floor heights. 
 
 ## Try the example without private files
 
-The demo uses the authored Northlight model. In a terminal, choose an unused directory and run the following after the personal installation.
+The demo uses the authored Northlight model. The commands below assume a global Codex installation. For a project installation, run them from the project root and set `SKILL_DIR="$PWD/.agents/skills/immersive-property-tour"` on the first line. Choose an unused destination for `northlight`.
 
 ```sh
 SKILL_DIR="$HOME/.agents/skills/immersive-property-tour"
@@ -127,7 +157,16 @@ For an existing tour, follow the [upgrade instructions](references/delivery.md#c
 
 Keep originals outside the public directory. The scaffold indexes sources in place. The generated project ignores `inputs/` and `private/` in Git. The build checks for exact copies of indexed inputs, but cannot detect every edited image or identifying detail. Review all public text, the visible layout and the generated assets before sharing. Check your agent provider's data handling before submitting sensitive files.
 
-Update a personal installation with `git -C "$HOME/.agents/skills/immersive-property-tour" pull --ff-only`. Existing projects keep their own copy of the starter. To uninstall, move the installed skill folder out of the skills directory.
+Use the same tool you installed with to update the skill. Existing projects keep their own copy of the starter.
+
+| Installation | Update command |
+| --- | --- |
+| npx, global | `npx skills update immersive-property-tour -g` |
+| npx, current project | `npx skills update immersive-property-tour -p` |
+| Git, global | `git -C "$HOME/.agents/skills/immersive-property-tour" pull --ff-only` |
+| Git, current project | `git -C .agents/skills/immersive-property-tour pull --ff-only` |
+
+To uninstall, run `npx skills remove immersive-property-tour` from the project root or add `-g` for a global installation. For a Git clone, move the cloned folder out of the skills directory.
 
 [Survey workflow](references/survey.md) · [Model contract](references/model.md) · [Delivery checklist](references/delivery.md)
 
