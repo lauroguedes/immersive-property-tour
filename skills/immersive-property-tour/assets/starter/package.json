@@ -19,7 +19,7 @@
     "cf:check": "npm run build && wrangler deploy --dry-run",
     "cf:preview": "wrangler dev --local",
     "cf:verify": "node scripts/verify-cloudflare.mjs",
-    "cf:deploy": "npm run cf:check && wrangler deploy"
+    "cf:deploy": "npm run cf:check && node scripts/publish.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

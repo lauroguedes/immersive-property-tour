@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "create.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/immersive-property-tour/scripts" / "create.py"
 
 
 class CreateTourTests(unittest.TestCase):
