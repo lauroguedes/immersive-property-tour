@@ -1,0 +1,36 @@
+{
+  "demo": true,
+  "title": "Northlight",
+  "location": "Mountain pavilion",
+  "summary": "A fictional timber and limestone retreat overlooking an alpine valley.",
+  "facts": "One level  /  Three views",
+  "scale": "Fictional 10 by 8 metre footprint",
+  "plans": [],
+  "notes": ["Illustrative surroundings"],
+  "boxes": [
+    ["Garden",[0,0,-0.22],[90,90,0.16],"Grass",0],
+    ["Approach",[0,-6,-0.08],[2.9,12,0.15],"Stone",0],
+    ["Foundation",[0,4,-0.11],[10,8,0.22],"Travertine",0],
+    ["West pier",[-4.9,4,1.65],[0.2,8,3.3],"Concrete",0],
+    ["East pier",[4.9,4,1.65],[0.2,8,3.3],"Walnut",0],
+    ["Door left",[-1.4,0,1.65],[1.2,0.24,3.3],"Stone",0],
+    ["Door right",[1.4,0,1.65],[1.2,0.24,3.3],"Stone",0],
+    ["Lintel",[0,0,3],[1.6,0.24,0.6],"Stone",0],
+    ["Canopy",[0,3.6,3.44],[11.2,10.8,0.28],"Oak",0],
+    ["Coping",[0,3.6,3.65],[11.3,10.9,0.14],"Bronze",0],
+    ["Terrace",[0,9.65,-0.12],[10,3.3,0.19],"Stone",0],
+    ["Kitchen wall",[4.4,4.2,0.45],[0.74,4.6,0.9],"Walnut",0],
+    ["Worktop",[4.36,4.2,0.96],[0.87,4.7,0.12],"Marble",0],
+    ["Island",[2.66,4,0.43],[1.05,3,0.86],"Walnut",0],
+    ["Island stone",[2.66,4,0.92],[1.27,3.32,0.12],"Marble",0]
+  ],
+  "entry": [-0.8,0,0,1.6,2.7,15,31],
+  "windows": [[[-4.8,0],[-2,0],0,3.3,2],[[2,0],[4.8,0],0,3.3,2],[[-4.8,7.92],[4.8,7.92],0,3.3,5]],
+  "lights": [[0,-1,3,72],[-2.4,4,2.9,112],[2.7,4,2.1,85]],
+  "route":[[0,0,-12,1.62,0,1,44],[20,0,-3.6,1.61,0,0,54],[36,0,0.6,1.6,0,0,60],[50,0,3.45,1.48,-65,-7,58],[66,0,4.35,1.48,-30,-5,58],[84,0,4.59,1.49,48,-6,58],[100,0,4.92,1.5,103,-8,56]],
+  "rooms":[
+    {"from":0,"shot":0,"name":"Courtyard","title":"Northlight","line":"Mountain pavilion","level":"Exterior","point":[0,0,1.5],"feature":"Timber door","description":"A deep canopy shelters the pivoting door.","finish":"Walnut and stone","detail":"A broad entry frames the valley.","look":[20,20,12,10]},
+    {"from":35,"shot":50,"name":"Living room","title":"Living room","line":"Along the western wall","level":"Ground floor","point":[-2.5,4.6,0.6],"feature":"Reading corner","description":"Leather chairs face the low stone table.","finish":"Leather and wool","detail":"Oak fins soften the light.","look":[50,55,20,28]},
+    {"from":80,"shot":100,"name":"Kitchen","title":"Kitchen","line":"The eastern counter","level":"Ground floor","point":[2.66,4,1],"feature":"Island","description":"A stone island anchors the kitchen.","finish":"Marble","detail":"Walnut cabinetry","look":[46,38,17,23]}
+  ]
+}

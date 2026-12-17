@@ -1,0 +1,34 @@
+---
+import Tour from './Tour'
+import Opening from './Opening.astro'
+import {localize, type Language} from './locale'
+import '../styles/site.css'
+interface Props { language: Language }
+const {language} = Astro.props
+const t = localize(language)
+---
+<!doctype html>
+<html lang={language}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#211e1a" />
+  <meta name="description" content={t.summary} />
+  <title>{t.title}</title>
+  <link rel="icon" href="/mark.svg" />
+</head>
+<body>
+  {t.film && <Opening language={language} />}
+  <Tour client:only="react" language={language} />
+  <noscript>
+    <h1>{t.title}</h1>
+    <p>{t.rooms[0].line}</p>
+    {t.rooms.map(({name, shot, description}) =>
+      <figure>
+        <img src={'/images/'+shot+'.webp'} alt={name} loading="lazy" />
+        <figcaption>{description}</figcaption>
+      </figure>
+    )}
+  </noscript>
+</body>
+</html>

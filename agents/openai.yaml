@@ -1,0 +1,4 @@
+interface:
+  display_name: "Immersive Property Tour"
+  short_description: "Build a 3D house tour from photos and floor plans"
+  default_prompt: "Use $immersive-property-tour to build a Blender model and interactive website from the floor plans and photos in ./inputs."

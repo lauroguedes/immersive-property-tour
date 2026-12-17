@@ -1,0 +1,104 @@
+# Immersive Property Tour
+
+Turn a floor plan and a set of photographs into an editable Blender scene and a guided 3D website with a coding agent. The visitor scrolls through one connected building, drags to look around, opens room details and jumps between rooms with a crossfade.
+
+![Northlight living room in the interactive browser tour](examples/preview.jpg)
+
+*Northlight is a fictional pavilion. The image above shows its WebGL tour. Explore the [sample plan and rendered references](examples/inputs), [measured layout](examples/pavilion.json) and [furniture script](examples/pavilion.py).*
+
+## How it works
+
+A vision-capable agent reads the drawings and pictures, records measurements and assumptions, then authors geometry, furnishings and a camera path. The bundled scripts turn that work into a Blender project, optimized glTF, Cycles stills and a static Astro website. Complex architecture needs custom modeling and visual review. Expect an architectural interpretation. The tools do not automate photogrammetry or certify dimensions.
+
+The starter includes responsive WebGL, bounded mouse and touch look-around, animated doors, keyboard controls, reduced-motion stills and a no-JavaScript gallery. Optional scripts record a landscape and portrait orbit using the same scene. The default interface is English.
+
+## Install
+
+For [Codex](https://learn.chatgpt.com/docs/build-skills), clone the entire skill into your personal skills directory. Run these commands in a macOS or Linux shell.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+git clone --depth 1 https://github.com/lauroguedes/immersive-property-tour.git \
+  "$HOME/.agents/skills/immersive-property-tour"
+```
+
+For one workspace only, run the following from its root instead.
+
+```sh
+mkdir -p .agents/skills
+git clone --depth 1 https://github.com/lauroguedes/immersive-property-tour.git \
+  .agents/skills/immersive-property-tour
+```
+
+Start a new agent session and invoke `$immersive-property-tour`. In another coding agent, point it at the installed [SKILL.md](SKILL.md) and give it access to the whole skill folder, the input files and local commands. No Blender plugin or MCP server is required.
+
+**Requirements** — Git, Python 3.11+ as `python3`, Node.js 22.23.4+ with npm, Blender 5.3 and Google Chrome for browser checks. The optional film also needs a POSIX shell and FFmpeg with libx264. Tested on macOS with Blender 5.3.1 and Node 26.13.1. If Blender is outside PATH and the default macOS location, set `BLENDER_BIN` to its full executable path.
+
+## Start a property
+
+Open an empty folder with the agent. Put the following under `inputs/` or provide a separate local folder. A dimensioned plan for each floor, overlapping exterior angles and opposite corners of each room give the strongest starting point.
+
+```text
+inputs/
+  plans/ground-floor.pdf
+  plans/upper-floor.pdf
+  exterior/front.jpg
+  exterior/garden.jpg
+  interiors/living-east.jpg
+  interiors/living-west.jpg
+  interiors/stairs.jpg
+```
+
+Prefer readable PDF or image plans. Include a known distance and floor heights. Supply a viewable export alongside CAD files. The inventory can recognize CAD filenames, but geometry import requires a compatible reader.
+
+### Example prompts
+
+**Build the tour**
+
+> Use $immersive-property-tour with ./inputs. Read both plans and every photo. Calibrate against the 4.2 m living room wall. Model both floors, including a continuous stair climb, then build the website. Record inferred details privately and show desktop and mobile comparisons. Keep everything local.
+
+**Review a first draft**
+
+> Use $immersive-property-tour to compare the entrance, living room and kitchen with my reference photos. Check door swings, window spacing, wood grain and shadow contact. Preserve the edits in the saved Blender scene. Test the route in both directions.
+
+**Finish for delivery**
+
+> Use $immersive-property-tour to add a Brazilian Portuguese route, a 14-second opening orbit and localized room details. Match the final frame to the entrance. Check reduced motion, phone controls and Cloudflare's dry run. Do not deploy.
+
+## Try the example without private files
+
+The demo uses the authored Northlight model. In a terminal, choose an unused directory and run the following after the personal installation.
+
+```sh
+SKILL_DIR="$HOME/.agents/skills/immersive-property-tour"
+python3 "$SKILL_DIR/scripts/create.py" northlight --demo
+cd northlight
+npm ci --ignore-scripts
+npm run produce
+npm test
+npm run preview
+```
+
+Open the URL printed by Astro. The first build renders and bakes lighting locally, which can take several minutes. To try reconstruction instead, open a new empty folder and ask the agent to use the installed `examples/inputs` as the reference folder with `--inputs`. This creates a blank property description for the agent to fill.
+
+| Output | Location |
+| --- | --- |
+| Source inventory and measurements | `private/sources.json`, `private/property.json` |
+| Editable scene | `blender/scenes/Property.blend` |
+| Reference frames | `blender/renders/` |
+| Web model and camera | `public/models/house.glb`, `public/data/rail.json` |
+| Static deployment | `dist/` |
+
+For saved edits, run `npm run inspect`, `npm run export`, `npm run stills`, `npm run build` and `npm test`. Scene generation refuses to replace an existing Property.blend. Run `npm run cf:check` to validate a Workers static build locally.
+
+## Privacy and maintenance
+
+Keep originals outside the public directory. The scaffold indexes sources in place. The generated project ignores `inputs/` and `private/` in Git. The build checks for exact copies of indexed inputs, but cannot detect every edited image or identifying detail. Review all public text, the visible layout and the generated assets before sharing. Check your agent provider's data handling before submitting sensitive files.
+
+Update a personal installation with `git -C "$HOME/.agents/skills/immersive-property-tour" pull --ff-only`. Existing projects keep their own copy of the starter. To uninstall, move the installed skill folder out of the skills directory.
+
+[Survey workflow](references/survey.md) · [Model contract](references/model.md) · [Delivery checklist](references/delivery.md)
+
+## License
+
+Original code, documentation and example content are licensed under [Apache 2.0](LICENSE). Preserve the [NOTICE](NOTICE) and applicable third-party licenses. The [asset register](assets/starter/ASSETS.md) lists CC0 textures and scenery, font licenses and source links. Northlight's fictional reference views were rendered from the bundled example, and its schematic plan was drawn for this repository. The license grants no rights to your clients' photos or plans.

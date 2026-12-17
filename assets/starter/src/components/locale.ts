@@ -1,0 +1,40 @@
+import { chapters } from './chapters'
+import site from '../site.json'
+export type Language = 'en'
+export function localize(_language: Language) {
+  return {
+    ...site,
+    rooms: chapters,
+    location: ' · ' + site.location,
+    home: site.title + ' home',
+    chapters: 'Chapters',
+    index: 'Open chapter index',
+    previous: 'Previous chapter',
+    next: 'Next chapter',
+    scroll: 'Scroll to explore',
+    audio: 'Ambient sound',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
+    restart: 'Restart tour',
+    explore: 'Explore ',
+    drag: 'Drag to look around',
+    close: 'Close',
+    details: (name: string) => name + ' details',
+    closeDetails: 'Close details',
+    stills: 'Still views',
+    enable3D: 'Enable 3D tour',
+    switchStills: 'Switch to still views',
+    materials: 'Materials',
+    design: 'Design',
+    visit: 'Visit ',
+    back: 'Return to tour',
+    loading: 'Loading residence',
+    useStills: 'Use still views',
+    flight: 'Aerial view',
+    flightDescription: 'A flight around the property, returning to the first viewpoint.',
+    pause: 'Pause video',
+    play: 'Play video',
+    skip: 'Skip intro',
+    replay: 'Watch aerial film',
+  }
+}

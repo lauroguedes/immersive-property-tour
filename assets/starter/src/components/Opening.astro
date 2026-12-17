@@ -1,0 +1,112 @@
+---
+import {localize, type Language} from './locale'
+interface Props {language: Language}
+const {language}=Astro.props
+const t=localize(language)
+---
+<dialog id="flight" aria-label={t.flight} aria-describedby="flight-description" data-lenis-prevent="">
+  <video muted playsinline preload="auto" aria-hidden="true"></video>
+  <p class="sr-only" id="flight-description">{t.flightDescription}</p>
+  <div class="veil fixed inset-0 pointer-events-none"></div>
+  <section class="frame fixed inset-0 flex flex-col justify-between">
+    <header class="flex items-center justify-between">
+      <img class="brand" src="/mark.svg" alt={t.title} />
+    </header>
+    <div class="caption hero">
+      <div class="kicker flex items-center">{t.rooms[0].line}</div>
+      <div class="film-title">{t.title}</div>
+    </div>
+    <footer class="flex items-center">
+      <button class="circle play-toggle" data-play={t.play} data-pause={t.pause} aria-label={t.pause}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path class="play" d="M7 4l13 8-13 8Z"/>
+          <path class="pause" d="M6.5 5h3v14h-3zm8 0h3v14h-3z"/>
+        </svg>
+      </button>
+      <div class="film-track" aria-hidden="true"><span></span></div>
+      <button class="skip flex items-center gap-3">{t.skip}
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M3 12h16M12 5l7 7-7 7" />
+        </svg>
+      </button>
+    </footer>
+  </section>
+</dialog>
+<!-- Begin playback before React or the 3D scene loads. -->
+<script is:inline>
+  (() => {
+    const flight=document.getElementById('flight')
+    const video=flight.querySelector('video')
+    const caption=flight.querySelector('.caption')
+    const toggle=flight.querySelector('.play-toggle')
+    const bar=flight.querySelector('.film-track span')
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+    const params=new URLSearchParams(location.search)
+    let stall, fade, frame
+    function finish(){
+      clearTimeout(stall)
+      if(!flight.open || flight.classList.contains('leaving'))return
+      flight.classList.add('leaving')
+      video.pause()
+      fade=setTimeout(()=>flight.close(),reduce.matches?0:480)
+    }
+    function armTimeout(){
+      clearTimeout(stall)
+      stall=setTimeout(finish,6500)
+    }
+    function progress(){
+      caption.classList.toggle('clear-view',video.currentTime>2.8 && video.duration-video.currentTime>1.65)
+      bar.style.transform='scaleX('+(video.currentTime/video.duration || 0)+')'
+      if(!video.paused)frame=requestAnimationFrame(progress)
+    }
+    function state(){
+      const paused=video.paused
+      toggle.classList.toggle('paused',paused)
+      toggle.setAttribute('aria-label',paused?toggle.dataset.play:toggle.dataset.pause)
+      cancelAnimationFrame(frame)
+      clearTimeout(stall)
+      progress()
+    }
+    function play(){
+      armTimeout()
+      video.play().catch(error=>{
+        if(error.name==='NotAllowedError') state()
+        else if(error.name!=='AbortError') finish()
+      })
+    }
+    function start(){
+      if(flight.open)return
+      const path=matchMedia('(orientation: portrait)').matches?'/video/orbit-portrait':'/video/orbit'
+      flight.classList.remove('leaving')
+      caption.classList.remove('clear-view')
+      flight.showModal()
+      flight.focus({preventScroll:true})
+      video.muted=true
+      video.poster=path+'.webp'
+      video.src=path+'.mp4'
+      bar.style.transform='scaleX(0)'
+      play()
+    }
+    video.addEventListener('playing',state)
+    video.addEventListener('pause',state)
+    video.addEventListener('waiting',armTimeout)
+    video.addEventListener('ended',finish)
+    video.addEventListener('error',finish)
+    toggle.onclick=()=>video.paused?play():video.pause()
+    flight.querySelector('.skip').onclick=finish
+    flight.onclose=()=>{
+      clearTimeout(fade)
+      clearTimeout(stall)
+      cancelAnimationFrame(frame)
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+    }
+    reduce.addEventListener('change',()=>{if(reduce.matches)finish()})
+    flight.addEventListener('replay',start)
+    if(!reduce.matches&&!params.has('stills')&&!params.has('at')){
+      history.scrollRestoration='manual'
+      start()
+    }
+  })()
+</script>
