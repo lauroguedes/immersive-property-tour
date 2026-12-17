@@ -27,6 +27,15 @@ for (const file of files) {
   )
     throw Error('Review ' + path)
 }
+// The opening is optional. A partial film set would silently disable it.
+const opening = ['orbit', 'orbit-portrait'].flatMap((stem) =>
+  ['mp4', 'webp'].map((ext) => 'dist/video/' + stem + '.' + ext),
+)
+if (opening.some((file) => fs.existsSync(file))) {
+  for (const file of opening) {
+    if (!fs.existsSync(file) || !fs.statSync(file).size) throw Error('Missing or empty ' + file)
+  }
+}
 const size = ['models/house.glb', 'data/rail.json', 'textures/alpine.jpg'].reduce(
   (n, p) => n + fs.statSync('dist/' + p).size,
   0,

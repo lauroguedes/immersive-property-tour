@@ -16,7 +16,10 @@
     "produce": "npm run scene && npm run inspect && npm run export && npm run stills && npm run build",
     "test": "node scripts/test.mjs",
     "flight": "node scripts/flight/record.mjs && node scripts/flight/record.mjs --portrait && sh scripts/flight/encode.sh",
-    "cf:check": "npm run build && wrangler deploy --dry-run"
+    "cf:check": "npm run build && wrangler deploy --dry-run",
+    "cf:preview": "wrangler dev --local",
+    "cf:verify": "node scripts/verify-cloudflare.mjs",
+    "cf:deploy": "npm run cf:check && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

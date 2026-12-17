@@ -2,5 +2,15 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "property-tour",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/video/orbit.mp4",
+      "/video/orbit-portrait.mp4"
+    ]
+  },
+  "main": "src/video-worker.js"
 }

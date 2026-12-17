@@ -2,6 +2,14 @@
 
 Turn a floor plan and a set of photographs into an editable Blender scene and a guided 3D website with a coding agent. The visitor scrolls through one connected building, drags to look around, opens room details and jumps between rooms with a crossfade.
 
+## Live demo · Casa Alta
+
+**[Explore Casa Alta in English](https://casa-alta.lwg.workers.dev/)** · **[Explore in Brazilian Portuguese](https://casa-alta.lwg.workers.dev/pt-br/)**
+
+Watch the opening flight, then scroll through eleven chapters across two floors. Drag to look around a room, tap a marker to inspect the finishes, or jump straight to the [upstairs suite](https://casa-alta.lwg.workers.dev/?at=46). Casa Alta showcases a customized tour with bilingual navigation and separate portrait and landscape films.
+
+## Included example · Northlight
+
 ![Northlight living room in the interactive browser tour](examples/preview.jpg)
 
 *Northlight is a fictional pavilion. The image above shows its WebGL tour. Explore the [sample plan and rendered references](examples/inputs), [measured layout](examples/pavilion.json) and [furniture script](examples/pavilion.py).*
@@ -89,7 +97,24 @@ Open the URL printed by Astro. The first build renders and bakes lighting locall
 | Web model and camera | `public/models/house.glb`, `public/data/rail.json` |
 | Static deployment | `dist/` |
 
-For saved edits, run `npm run inspect`, `npm run export`, `npm run stills`, `npm run build` and `npm test`. Scene generation refuses to replace an existing Property.blend. Run `npm run cf:check` to validate a Workers static build locally.
+For saved edits, run `npm run inspect`, `npm run export`, `npm run stills`, `npm run build` and `npm test`. Scene generation refuses to replace an existing Property.blend.
+
+## Cloudflare deployment
+
+The starter includes the [video Worker](assets/starter/src/video-worker.js) used for Casa Alta. It lets mobile players request part of either MP4 for playback and seeking. The [Wrangler configuration](assets/starter/wrangler.jsonc) runs it first on the two film paths. Tours without a film also work.
+
+From a generated project, run the checks and start a local preview.
+
+```sh
+npm run cf:check
+npm run cf:preview -- --port 8787
+```
+
+In another terminal in the same project, run `npm run cf:verify -- http://localhost:8787`. It compares the served files with the local build and checks byte ranges for both videos when present.
+
+To publish, set a unique Worker name in `wrangler.jsonc`, review the public files and confirm the Cloudflare account. Run `npx wrangler login` if needed, then `npx wrangler whoami` and `npm run cf:deploy`. After deployment, run `npm run cf:verify -- https://your-worker.your-subdomain.workers.dev` with the URL Wrangler printed. Deploy from the project root so the Worker ships alongside `dist/`.
+
+For an existing tour, follow the [upgrade instructions](references/delivery.md#cloudflare-workers).
 
 ## Privacy and maintenance
 
