@@ -10,8 +10,8 @@ Deliver a working tour and an editable scene. Reconstruct the supplied property 
 
 ## Start in the user's workspace
 
-1. Locate this SKILL.md and set SKILL_DIR to its absolute parent directory. Keep installed files read-only. Check for Python 3.11+, Node with npm, Blender 5.3 and Chrome. Point BLENDER_BIN at the executable if needed. Use a new project directory or resume an existing generated project. Preserve hand edits.
-2. For a new property, run the following from the empty destination, with the input path adjusted to the actual folder. The folder may be outside the project. If files are scattered in a nonempty folder, create a clean child destination and pass the source folder separately.
+1. Locate this SKILL.md and set SKILL_DIR to its absolute parent directory. Keep installed files read-only. Check for Python 3.11+, Node with npm, Blender 5.3 and Chrome. Point BLENDER_BIN at the executable if needed. Resume existing tours without scaffolding over them. Preserve hand edits.
+2. For a new property, generate directly in the current workspace by default. A project-scoped `npx` installation can leave `.agents/` and `skills-lock.json` here. Keep both intact and use `.` as the target. Adjust the input path to the actual reference folder, which may be outside the project. If unrelated project files prevent generation, use a clean child destination and pass the source folder separately.
 
    ```sh
    python3 "$SKILL_DIR/scripts/create.py" . --inputs ./inputs

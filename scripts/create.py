@@ -15,10 +15,18 @@ dest = args.target.resolve()
 template = ROOT / "assets/starter"
 if dest == ROOT or ROOT in dest.parents:
     parser.error("Choose a destination outside the installed skill.")
-if dest.is_dir() and any(
-    p.name not in {".git", ".agents", ".claude", "inputs", "AGENTS.md", ".DS_Store"}
-    for p in dest.iterdir()
-):
+# Project-scoped npx installs place skills-lock.json beside the agent folders.
+# Leave these entries in place and reject existing project files before copying.
+allowed_entries = {
+    ".git",
+    ".agents",
+    ".claude",
+    "skills-lock.json",
+    "inputs",
+    "AGENTS.md",
+    ".DS_Store",
+}
+if dest.is_dir() and any(p.name not in allowed_entries for p in dest.iterdir()):
     parser.error("Use a new folder. Existing project files were left untouched.")
 if dest.exists() and not dest.is_dir():
     parser.error("Use a directory as the destination.")

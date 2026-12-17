@@ -77,7 +77,7 @@ Use Git, Python 3.11+ as `python3`, Node.js 22.23.4+ with npm, Blender 5.3 and G
 
 ## Start a property
 
-With a global install, open an empty folder. With a project install, open the project root and ask the agent to build in a new subfolder such as `./tour`. This keeps the CLI's `skills-lock.json` outside the empty destination.
+With a project install, stay in the folder where you ran `npx skills add`. The generator creates the tour there and preserves `.agents/` and `skills-lock.json`. With a global install, open an empty folder for the tour. The generator stops before copying files if it finds an existing project.
 
 Start a new Codex session and invoke `$immersive-property-tour`. For other agents, use their skill picker or point the agent to the installed [SKILL.md](SKILL.md) with access to the whole skill folder. No Blender plugin or MCP server is required.
 
@@ -100,7 +100,7 @@ Prefer readable PDF or image plans. Include a known distance and floor heights. 
 
 **Build the tour**
 
-> Use $immersive-property-tour with ./inputs. Read both plans and every photo. Calibrate against the 4.2 m living room wall. Model both floors, including a continuous stair climb, then build the website. Record inferred details privately and show desktop and mobile comparisons. Keep everything local.
+> Use $immersive-property-tour to build the tour in this folder from ./inputs. Read both plans and every photo. Calibrate against the 4.2 m living room wall. Model both floors, including a continuous stair climb, then build the website. Record inferred details privately and show desktop and mobile comparisons. Keep everything local.
 
 **Review a first draft**
 
@@ -112,12 +112,11 @@ Prefer readable PDF or image plans. Include a known distance and floor heights. 
 
 ## Try the example without private files
 
-The demo uses the authored Northlight model. The commands below assume a global Codex installation. For a project installation, run them from the project root and set `SKILL_DIR="$PWD/.agents/skills/immersive-property-tour"` on the first line. Choose an unused destination for `northlight`.
+The demo uses the fictional Northlight model. Run these commands in a fresh folder after installing the skill there for Codex. For a global installation, use `SKILL_DIR="$HOME/.agents/skills/immersive-property-tour"` on the first line. Use a separate workspace for a real property.
 
 ```sh
-SKILL_DIR="$HOME/.agents/skills/immersive-property-tour"
-python3 "$SKILL_DIR/scripts/create.py" northlight --demo
-cd northlight
+SKILL_DIR="$PWD/.agents/skills/immersive-property-tour"
+python3 "$SKILL_DIR/scripts/create.py" . --demo
 npm ci --ignore-scripts
 npm run produce
 npm test
