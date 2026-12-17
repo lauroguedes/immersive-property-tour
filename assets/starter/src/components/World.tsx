@@ -107,7 +107,7 @@ function Interior({
       button.dataset.visible = String(show)
       if (show) {
         const u = T.MathUtils.clamp(0.5 + projected.x * 0.5, 0.1, 0.9)
-        const v = T.MathUtils.clamp(0.5 - projected.y * 0.5, 0.23, portrait ? 0.52 : 0.56)
+        const v = T.MathUtils.clamp(0.5 - projected.y * 0.5, 0.23, size.height > size.width ? 0.52 : 0.56)
         button.style.setProperty('--mx', u * 100 + '%')
         button.style.setProperty('--my', v * 100 + '%')
         button.dataset.flip = String(u > 0.66)
